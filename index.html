@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B3L6 Having Fun with Change - 樂趣改造王</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 創意改造主題：活潑的青色與橘色，象徵創新與活力 */
+        body { font-family: 'Noto Sans TC', 'Nunito', sans-serif; touch-action: manipulation; background-color: #ecfeff; } /* Cyan-50 */
+        
+        .theme-bg { background-color: #06b6d4; } /* Cyan-500 */
+        .theme-text { color: #0891b2; } /* Cyan-600 */
+        .theme-accent { color: #f97316; } /* Orange-500 */
+        
+        .pulse-ring { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); animation: pulse-red 1.5s infinite; }
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .card-selected { 
+            border-color: #06b6d4 !important; 
+            background-color: #cffafe !important; 
+            border-width: 3px !important;
+            transform: scale(0.98);
+        }
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); }
+        }
+        .progress-bar { transition: width 1s linear; }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-100">
+
+    <!-- APP CONTAINER -->
+    <div id="app" class="w-full max-w-md h-full bg-white shadow-2xl relative overflow-hidden sm:rounded-xl sm:h-[95vh] sm:my-4 sm:border-4 sm:border-cyan-200 flex flex-col">
+        
+        <!-- HEADER -->
+        <div class="theme-bg text-white p-4 z-20 shadow-md flex justify-between items-center shrink-0">
+            <h1 class="font-bold text-lg"><i class="fas fa-lightbulb mr-2 text-yellow-300"></i>Fun Theory Challenge</h1>
+            <div class="flex items-center space-x-2">
+                <span id="level-badge" class="text-xs bg-cyan-800 px-2 py-1 rounded-full hidden border border-cyan-400">Level 1</span>
+                <span id="score-display" class="font-mono font-bold hidden text-yellow-300">0%</span>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA (Scrollable) -->
+        <div id="main-content" class="flex-1 relative overflow-y-auto overflow-x-hidden">
+            
+            <!-- VIEW: START -->
+            <div id="view-start" class="h-full flex flex-col justify-center items-center p-8 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-24 h-24 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4 text-5xl shadow-md border-4 border-white relative group">
+                        🎡
+                        <div class="absolute -top-2 -right-2 bg-orange-400 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs border-2 border-white animate-bounce">Fun</div>
+                    </div>
+                    <h2 class="text-3xl font-black text-gray-800 tracking-wider">樂趣改造王<br><span class="text-cyan-500">創意大挑戰</span></h2>
+                    <p class="text-gray-500 font-bold">B3L6: Having Fun with Change</p>
+                </div>
+                
+                <div class="bg-cyan-50 p-5 rounded-xl w-full text-sm space-y-3 border border-cyan-100 shadow-sm">
+                    <h3 class="font-bold theme-text mb-2 text-base"><i class="fas fa-magic mr-2"></i>闖關任務：</h3>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-cyan-200 text-cyan-800 flex items-center justify-center text-xs font-bold mr-2">1</span> <span class="font-bold">聽音辨義</span>：聽聽看誰在說話？(童音版)</p>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-cyan-200 text-cyan-800 flex items-center justify-center text-xs font-bold mr-2">2</span> <span class="font-bold">創意配對</span>：90秒極速反應</p>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-cyan-200 text-cyan-800 flex items-center justify-center text-xs font-bold mr-2">3</span> <span class="font-bold">大聲說話</span>：用英文分享創意</p>
+                    <div class="mt-2 pt-2 border-t border-cyan-200">
+                        <p class="text-red-500 text-xs font-bold text-center"><i class="fas fa-fire mr-1"></i> 正確率 80% 才能解鎖下一關！</p>
+                    </div>
+                </div>
+
+                <div class="w-full space-y-3">
+                    <input type="text" id="username-input" placeholder="請輸入挑戰者姓名" class="w-full p-3 border-2 border-cyan-200 rounded-xl text-center focus:outline-none focus:border-cyan-500 bg-white text-lg font-bold text-cyan-900 placeholder-cyan-300">
+                    <button onclick="startGame()" class="w-full theme-bg hover:bg-cyan-600 text-white font-bold py-3 rounded-xl shadow-lg active:scale-95 transition flex items-center justify-center text-lg">
+                        <i class="fas fa-gamepad mr-2"></i> 開始挑戰
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL INTRO (Transition) -->
+            <div id="view-intro" class="h-full flex flex-col justify-center items-center p-8 hidden bg-cyan-500 text-white z-30 absolute top-0 left-0 w-full">
+                <div class="text-center animate-bounce">
+                    <i id="intro-icon" class="fas fa-headphones-alt text-7xl mb-6 text-yellow-300 drop-shadow-md"></i>
+                    <h2 id="intro-title" class="text-4xl font-bold mb-2 tracking-wide">Level 1</h2>
+                    <p id="intro-desc" class="text-cyan-100 text-xl font-bold">聽音辨義</p>
+                </div>
+                <button onclick="startLevelActual()" class="mt-12 bg-white text-cyan-600 font-bold py-3 px-10 rounded-full shadow-xl hover:bg-gray-50 active:scale-95 transition transform hover:-translate-y-1">
+                    Ready? GO!
+                </button>
+            </div>
+
+            <!-- VIEW: LEVEL 1 (Listening) -->
+            <div id="view-level1" class="h-full flex flex-col p-6 hidden">
+                <div class="flex-1 flex flex-col justify-center items-center space-y-8">
+                    <!-- Progress -->
+                    <div class="w-full h-3 bg-gray-200 rounded-full mb-4">
+                        <div id="l1-progress" class="h-full theme-bg rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Audio Button -->
+                    <button onclick="playL1Audio()" class="w-36 h-36 rounded-full bg-white text-cyan-500 shadow-xl flex items-center justify-center active:scale-95 transition hover:bg-cyan-50 border-4 border-cyan-100 group">
+                        <div class="relative">
+                            <i class="fas fa-child text-6xl group-hover:scale-110 transition-transform"></i>
+                            <i class="fas fa-volume-up text-2xl absolute -top-2 -right-4 text-orange-400"></i>
+                        </div>
+                    </button>
+                    <p class="text-cyan-500 text-sm font-bold">點擊聆聽 (可愛童音版)</p>
+
+                    <!-- Options -->
+                    <div id="l1-options" class="w-full grid grid-cols-1 gap-3">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL 2 (Matching) -->
+            <div id="view-level2" class="h-full flex flex-col hidden relative">
+                <!-- Timer Bar -->
+                <div class="w-full h-3 bg-gray-200">
+                    <div id="l2-timer-bar" class="h-full bg-green-500 progress-bar" style="width: 100%"></div>
+                </div>
+                <div class="text-center py-2 bg-cyan-50 border-b border-cyan-100 flex justify-between px-4 shadow-sm z-10">
+                    <span class="text-sm text-gray-600 font-bold">剩餘: <span id="l2-remaining" class="font-bold theme-text text-lg">10</span> 組</span>
+                    <span class="text-sm text-gray-600 font-bold">時間: <span id="l2-time-text" class="font-bold text-red-500 text-lg">90</span>s</span>
+                </div>
+
+                <!-- Grid Container (Scrollable) -->
+                <div id="l2-grid" class="flex-1 grid grid-cols-2 gap-3 p-4 content-start overflow-y-auto pb-20 bg-cyan-50/30">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL 3 (Speaking) -->
+            <div id="view-level3" class="h-full flex flex-col p-6 hidden">
+                <div class="text-center mb-6">
+                     <div class="w-full h-3 bg-gray-200 rounded-full mb-2">
+                        <div id="l3-progress" class="h-full bg-purple-500 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-bold">Question <span id="l3-q-num">1</span> / 10</p>
+                </div>
+
+                <div class="flex-1 flex flex-col items-center justify-center space-y-6">
+                    <!-- Word Card -->
+                    <div class="w-full bg-white border-2 border-cyan-100 rounded-2xl shadow-xl p-8 text-center relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-full text-xs font-bold shadow-md">
+                            SPEAK ALOUD
+                        </div>
+                        <h2 id="l3-word" class="text-4xl font-black text-gray-800 mb-2 mt-4">Example</h2>
+                        <h3 id="l3-meaning" class="text-xl text-cyan-600 font-bold">範例</h3>
+                        
+                        <!-- Play Audio Button -->
+                        <button onclick="playL3Hint()" class="mt-6 bg-cyan-50 text-cyan-600 px-5 py-2 rounded-full text-sm font-bold flex items-center justify-center mx-auto hover:bg-cyan-100 transition border border-cyan-100">
+                            <i class="fas fa-volume-up mr-2"></i> 聽示範發音
+                        </button>
+                    </div>
+
+                    <!-- Feedback -->
+                    <div id="l3-feedback" class="h-12 flex items-center justify-center text-center">
+                        <p class="text-gray-400 text-sm font-bold animate-bounce">👇 點擊麥克風開始錄音</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-auto pb-8 w-full flex items-center justify-center relative px-6">
+                    
+                    <!-- Mic Button (Center) -->
+                    <button id="l3-mic-btn" onclick="toggleL3Mic()" class="w-20 h-20 rounded-full bg-red-500 text-white shadow-xl flex items-center justify-center active:scale-95 transition text-3xl z-10 border-4 border-red-100 ring-4 ring-red-50">
+                        <i id="l3-mic-icon" class="fas fa-microphone"></i>
+                    </button>
+
+                    <!-- Skip Button (Right) -->
+                    <button onclick="skipL3Question()" class="absolute right-4 flex flex-col items-center justify-center text-gray-400 hover:text-cyan-600 transition group p-2">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mb-1 group-hover:bg-cyan-50 shadow-sm border border-gray-100">
+                            <i class="fas fa-forward text-base"></i>
+                        </div>
+                        <span class="text-xs font-bold">略過</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- VIEW: RESULT / FAIL -->
+            <div id="view-result" class="h-full flex flex-col justify-center items-center p-6 hidden bg-white">
+                <div id="result-card" class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-4 border-cyan-300 p-6 text-center relative overflow-hidden">
+                    <!-- Decorative background shapes -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-100 rounded-full opacity-50"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-cyan-100 rounded-full opacity-50"></div>
+
+                    <div id="result-header" class="mb-4 relative z-10">
+                        <div class="w-20 h-20 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-2 text-4xl text-white shadow-lg border-4 border-white">✨</div>
+                        <h2 class="text-2xl font-black text-gray-800">改造結果</h2>
+                        <p id="result-user" class="theme-text font-bold text-lg mt-1">Player 1</p>
+                    </div>
+
+                    <!-- Scores Table -->
+                    <div class="space-y-3 mb-6 relative z-10">
+                        <div class="flex justify-between items-center p-3 bg-cyan-50 rounded-xl border border-cyan-100">
+                            <span class="text-sm font-bold text-gray-600">L1 聽力</span>
+                            <span id="score-l1" class="font-mono font-black text-lg text-cyan-700">--%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-cyan-50 rounded-xl border border-cyan-100">
+                            <span class="text-sm font-bold text-gray-600">L2 配對</span>
+                            <span id="score-l2" class="font-mono font-black text-lg text-cyan-700">--%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-cyan-50 rounded-xl border border-cyan-100">
+                            <span class="text-sm font-bold text-gray-600">L3 口說</span>
+                            <span id="score-l3" class="font-mono font-black text-lg text-cyan-700">--%</span>
+                        </div>
+                    </div>
+
+                    <div id="result-message-box" class="bg-orange-50 p-4 rounded-xl mb-4 border border-orange-200 relative z-10">
+                        <p id="result-comment" class="text-orange-800 font-bold text-sm">評語載入中...</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div id="action-buttons" class="relative z-10">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Data & Logic -->
+    <script>
+        // --- 1. DATA (B3L6 Having Fun with Change - Updated) ---
+        // Theme: Fun theory, behavior change, musical stairs, traffic lights
+        const vocabDB = [
+            { id: 1, en: "habit", ch: "習慣" },
+            { id: 2, en: "behavior", ch: "行為" },
+            { id: 3, en: "invent", ch: "發明" },
+            { id: 4, en: "creative", ch: "有創意的" },
+            { id: 5, en: "traffic", ch: "交通" },
+            { id: 6, en: "reduce", ch: "減少" },
+            { id: 7, en: "accident", ch: "意外" },
+            { id: 8, en: "musical", ch: "音樂的" },
+            { id: 9, en: "stairs", ch: "樓梯" },
+            { id: 10, en: "encourage", ch: "鼓勵" },
+            { id: 11, en: "ordinary", ch: "普通的/平凡的" },
+            { id: 12, en: "willing", ch: "願意的" },
+            { id: 13, en: "improve", ch: "改善" },
+            { id: 14, en: "solution", ch: "解決方法" },
+            { id: 15, en: "rise", ch: "上升" },
+            { id: 16, en: "rather than", ch: "而不是" },
+            { id: 17, en: "change", ch: "改變" }
+        ];
+
+        // --- 2. STATE ---
+        let gameState = {
+            user: "",
+            currentLevel: 1, // 1, 2, 3
+            scores: { l1: 0, l2: 0, l3: 0 },
+            l1Data: [],
+            l1Index: 0,
+            l1CorrectCount: 0,
+            l2Data: [],
+            l2PairsLeft: 0,
+            l2TimeLeft: 0,
+            l2Timer: null,
+            l2Selected: null,
+            l2Lock: false,
+            l3Data: [],
+            l3Index: 0,
+            l3CorrectCount: 0,
+            l3MistakeMade: false
+        };
+
+        let recognition;
+        let isListening = false;
+
+        // --- 3. CORE FUNCTIONS ---
+
+        function startGame() {
+            const name = document.getElementById('username-input').value.trim();
+            if(!name) return alert("請輸入挑戰者姓名！");
+            gameState.user = name;
+            gameState.currentLevel = 1;
+            
+            initSpeech();
+            startLevel(1);
+        }
+
+        function startLevel(level) {
+            gameState.currentLevel = level;
+            
+            const views = ['view-start', 'view-intro', 'view-level1', 'view-level2', 'view-level3', 'view-result'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            
+            const intro = document.getElementById('view-intro');
+            intro.classList.remove('hidden');
+            
+            const titles = ["聽音辨義", "創意配對", "大聲說話"];
+            const icons = ["fa-headphones-alt", "fa-bolt", "fa-microphone-alt"];
+            const descs = ["聽聽看誰在說話？選出正確中文 (童音版)", "90秒內完成單字配對 (隨機10題)", "大聲唸出單字，展現自信 (隨機10題)"];
+            
+            document.getElementById('intro-title').innerText = `Level ${level}: ${titles[level-1]}`;
+            document.getElementById('intro-icon').className = `fas ${icons[level-1]} text-7xl mb-6 text-yellow-300 drop-shadow-md`;
+            document.getElementById('intro-desc').innerText = descs[level-1];
+            
+            document.getElementById('level-badge').innerText = `Level ${level}`;
+            document.getElementById('level-badge').classList.remove('hidden');
+        }
+
+        function startLevelActual() {
+            document.getElementById('view-intro').classList.add('hidden');
+            const level = gameState.currentLevel;
+
+            if (level === 1) initLevel1();
+            else if (level === 2) initLevel2();
+            else if (level === 3) initLevel3();
+        }
+
+        // --- LEVEL 1: LISTENING ---
+        function initLevel1() {
+            document.getElementById('view-level1').classList.remove('hidden');
+            gameState.l1Data = shuffle([...vocabDB]);
+            gameState.l1Index = 0;
+            gameState.l1CorrectCount = 0;
+            renderLevel1Question();
+        }
+
+        function renderLevel1Question() {
+            if (gameState.l1Index >= gameState.l1Data.length) {
+                endLevel1();
+                return;
+            }
+
+            const current = gameState.l1Data[gameState.l1Index];
+            const pct = (gameState.l1Index / gameState.l1Data.length) * 100;
+            document.getElementById('l1-progress').style.width = `${pct}%`;
+
+            // Play cute audio automatically
+            setTimeout(() => playL1Audio(), 500);
+
+            const others = vocabDB.filter(w => w.id !== current.id);
+            const wrongOptions = shuffle(others).slice(0, 3);
+            const options = shuffle([current, ...wrongOptions]);
+
+            const container = document.getElementById('l1-options');
+            container.innerHTML = "";
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-white border-2 border-cyan-100 p-4 rounded-xl text-gray-700 font-bold shadow-sm hover:bg-cyan-50 active:bg-cyan-100 transition text-lg";
+                btn.innerText = opt.ch;
+                btn.onclick = () => checkLevel1Answer(opt.id, current.id, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function playL1Audio() {
+            const current = gameState.l1Data[gameState.l1Index];
+            // Pass true for "isCute" parameter
+            speak(current.en, 0.9, true);
+        }
+
+        function checkLevel1Answer(selectedId, correctId, btn) {
+            const btns = document.getElementById('l1-options').children;
+            for(let b of btns) b.disabled = true;
+
+            if (selectedId === correctId) {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                gameState.l1CorrectCount++;
+                setTimeout(() => {
+                    gameState.l1Index++;
+                    renderLevel1Question();
+                }, 800);
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                for(let b of btns) {
+                    if (b.innerText === gameState.l1Data[gameState.l1Index].ch) {
+                        b.classList.add('bg-green-100', 'border-green-500');
+                    }
+                }
+                setTimeout(() => {
+                    gameState.l1Index++;
+                    renderLevel1Question();
+                }, 1500);
+            }
+        }
+
+        function endLevel1() {
+            const accuracy = Math.round((gameState.l1CorrectCount / gameState.l1Data.length) * 100);
+            gameState.scores.l1 = accuracy;
+            
+            if (accuracy >= 80) {
+                showResultScreen(true, "Level 1 挑戰成功！前往下一關", () => startLevel(2));
+            } else {
+                showResultScreen(false, "挑戰失敗！請再試一次", () => startLevel(1));
+            }
+        }
+
+        // --- LEVEL 2: MATCHING ---
+        function initLevel2() {
+            document.getElementById('view-level2').classList.remove('hidden');
+            const selection = shuffle([...vocabDB]).slice(0, 10);
+            gameState.l2Data = selection;
+            gameState.l2PairsLeft = 10;
+            gameState.l2TimeLeft = 90;
+            gameState.l2Selected = null;
+            gameState.l2Lock = false;
+
+            let cards = [];
+            selection.forEach(item => {
+                cards.push({ id: item.id, type: 'en', text: item.en });
+                cards.push({ id: item.id, type: 'ch', text: item.ch });
+            });
+            cards = shuffle(cards);
+
+            const grid = document.getElementById('l2-grid');
+            grid.innerHTML = "";
+            cards.forEach(card => {
+                const el = document.createElement('div');
+                el.className = "bg-white p-2 rounded-xl shadow-sm border-2 border-cyan-100 flex items-center justify-center text-center cursor-pointer h-24 font-bold text-sm select-none active:scale-95 transition hover:border-cyan-300";
+                el.innerText = card.text;
+                el.dataset.id = card.id;
+                el.dataset.type = card.type;
+                el.onclick = () => handleCardClick(el);
+                grid.appendChild(el);
+            });
+
+            document.getElementById('l2-remaining').innerText = 10;
+            document.getElementById('l2-time-text').innerText = 90;
+            document.getElementById('l2-timer-bar').style.width = '100%';
+
+            if (gameState.l2Timer) clearInterval(gameState.l2Timer);
+            gameState.l2Timer = setInterval(() => {
+                gameState.l2TimeLeft--;
+                document.getElementById('l2-time-text').innerText = gameState.l2TimeLeft;
+                const pct = (gameState.l2TimeLeft / 90) * 100;
+                document.getElementById('l2-timer-bar').style.width = `${pct}%`;
+
+                if (gameState.l2TimeLeft <= 0) {
+                    clearInterval(gameState.l2Timer);
+                    endLevel2(false);
+                }
+            }, 1000);
+        }
+
+        function handleCardClick(el) {
+            if (gameState.l2Lock || el.style.display === 'none' || el.classList.contains('card-selected')) return;
+
+            el.classList.add('card-selected');
+
+            if (!gameState.l2Selected) {
+                gameState.l2Selected = el;
+            } else {
+                const first = gameState.l2Selected;
+                gameState.l2Lock = true;
+
+                if (first.dataset.id === el.dataset.id && first.dataset.type !== el.dataset.type) {
+                    setTimeout(() => {
+                        first.style.display = 'none';
+                        el.style.display = 'none';
+                        first.classList.remove('card-selected');
+                        el.classList.remove('card-selected');
+                        
+                        gameState.l2PairsLeft--;
+                        document.getElementById('l2-remaining').innerText = gameState.l2PairsLeft;
+                        gameState.l2Selected = null;
+                        gameState.l2Lock = false;
+
+                        if (gameState.l2PairsLeft === 0) {
+                            clearInterval(gameState.l2Timer);
+                            endLevel2(true);
+                        }
+                    }, 300);
+                } else {
+                    setTimeout(() => {
+                        first.classList.add('shake', 'border-red-400', 'bg-red-50');
+                        el.classList.add('shake', 'border-red-400', 'bg-red-50');
+                        first.classList.remove('card-selected');
+                        el.classList.remove('card-selected');
+                    }, 100);
+
+                    setTimeout(() => {
+                        first.classList.remove('shake', 'border-red-400', 'bg-red-50');
+                        el.classList.remove('shake', 'border-red-400', 'bg-red-50');
+                        gameState.l2Selected = null;
+                        gameState.l2Lock = false;
+                    }, 800);
+                }
+            }
+        }
+
+        function endLevel2(finished) {
+            const pairsFound = 10 - gameState.l2PairsLeft;
+            const score = Math.round((pairsFound / 10) * 100);
+            gameState.scores.l2 = score;
+
+            if (score >= 80) {
+                showResultScreen(true, "Level 2 通關！前往最終關", () => startLevel(3));
+            } else {
+                showResultScreen(false, "時間到！完成度不足，請再試一次", () => startLevel(2));
+            }
+        }
+
+        // --- LEVEL 3: SPEAKING ---
+        function initLevel3() {
+            document.getElementById('view-level3').classList.remove('hidden');
+            gameState.l3Data = shuffle([...vocabDB]).slice(0, 10);
+            gameState.l3Index = 0;
+            gameState.l3CorrectCount = 0;
+            renderLevel3Question();
+        }
+
+        function renderLevel3Question() {
+            if (gameState.l3Index >= gameState.l3Data.length) {
+                endLevel3();
+                return;
+            }
+
+            const current = gameState.l3Data[gameState.l3Index];
+            gameState.l3MistakeMade = false;
+
+            document.getElementById('l3-progress').style.width = `${(gameState.l3Index / 10) * 100}%`;
+            document.getElementById('l3-q-num').innerText = gameState.l3Index + 1;
+
+            document.getElementById('l3-word').innerText = capitalize(current.en);
+            document.getElementById('l3-meaning').innerText = current.ch;
+
+            document.getElementById('l3-feedback').innerHTML = '<p class="text-gray-400 text-sm font-bold animate-bounce">👇 點擊麥克風開始錄音</p>';
+            resetMicUI();
+        }
+
+        function toggleL3Mic() {
+            if (!recognition) { alert("瀏覽器不支援"); return; }
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+                resetMicUI();
+            } else {
+                try { recognition.start(); } 
+                catch(e) { recognition.stop(); isListening = false; resetMicUI(); }
+            }
+        }
+
+        function resetMicUI() {
+            const micBtn = document.getElementById('l3-mic-btn');
+            micBtn.disabled = false;
+            micBtn.classList.remove('bg-gray-400', 'bg-red-600', 'pulse-ring');
+            micBtn.classList.add('bg-red-500');
+            document.getElementById('l3-mic-icon').className = "fas fa-microphone";
+        }
+
+        function skipL3Question() {
+            if (recognition) recognition.abort();
+            isListening = false;
+            gameState.l3Index++;
+            renderLevel3Question();
+        }
+
+        function playL3Hint() {
+            const word = gameState.l3Data[gameState.l3Index].en;
+            speak(word, 0.75, false); // Normal voice for help
+        }
+
+        function initSpeech() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => {
+                    isListening = true;
+                    const btn = document.getElementById('l3-mic-btn');
+                    btn.classList.add('pulse-ring', 'bg-red-600');
+                    btn.classList.remove('bg-red-500');
+                    document.getElementById('l3-mic-icon').className = "fas fa-stop";
+                    document.getElementById('l3-feedback').innerHTML = '<p class="text-red-500 animate-pulse font-bold">聆聽中...請說英文</p>';
+                };
+
+                recognition.onend = () => { isListening = false; resetMicUI(); };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    checkSpeaking(transcript);
+                };
+
+                recognition.onerror = (event) => {
+                    if (event.error === 'no-speech') {
+                         document.getElementById('l3-feedback').innerHTML = '<p class="text-orange-600 font-bold">沒聽到聲音，請再試一次</p>';
+                    } else {
+                        document.getElementById('l3-feedback').innerHTML = '<p class="text-gray-400 font-bold">收音中斷，請重按麥克風</p>';
+                    }
+                    isListening = false;
+                    resetMicUI();
+                };
+            }
+        }
+
+        function checkSpeaking(transcript) {
+            const target = gameState.l3Data[gameState.l3Index].en.toLowerCase();
+            let isCorrect = false;
+
+            if (transcript.includes(target) || target === transcript) isCorrect = true;
+            // Fuzzy match logic
+            if (target.length > 4 && Math.abs(transcript.length - target.length) < 3 && transcript.startsWith(target[0])) isCorrect = true;
+
+            if (isCorrect) {
+                document.getElementById('l3-feedback').innerHTML = `<p class="text-green-600 font-bold"><i class="fas fa-check"></i> Great! (${transcript})</p>`;
+                if(!gameState.l3MistakeMade) gameState.l3CorrectCount++;
+                setTimeout(() => {
+                    gameState.l3Index++;
+                    renderLevel3Question();
+                }, 1500);
+            } else {
+                gameState.l3MistakeMade = true;
+                document.getElementById('l3-feedback').innerHTML = `<p class="text-red-500 font-bold">不正確 (聽到: ${transcript})</p>`;
+            }
+        }
+
+        function endLevel3() {
+            const accuracy = Math.round((gameState.l3CorrectCount / 10) * 100);
+            gameState.scores.l3 = accuracy;
+            if (accuracy >= 80) showFinalResult();
+            else showResultScreen(false, "L3 準確率未達標，請多聽示範發音！", () => startLevel(3));
+        }
+
+        function showResultScreen(isPass, msg, action) {
+            const views = ['view-start', 'view-intro', 'view-level1', 'view-level2', 'view-level3', 'view-result'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            document.getElementById('view-result').classList.remove('hidden');
+            
+            updateScoreTable();
+            document.getElementById('result-user').innerText = gameState.user;
+            document.getElementById('result-comment').innerText = msg;
+            
+            const btnContainer = document.getElementById('action-buttons');
+            btnContainer.innerHTML = "";
+            const btn = document.createElement('button');
+            btn.className = isPass ? "w-full bg-green-500 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-green-600 transition" : "w-full bg-red-500 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-red-600 transition";
+            btn.innerText = isPass ? "下一關 / 完成" : "重新挑戰本關";
+            btn.onclick = action;
+            btnContainer.appendChild(btn);
+        }
+
+        function showFinalResult() {
+            showResultScreen(true, "恭喜！你是樂趣改造王！🎡", null);
+            
+            const avg = (gameState.scores.l1 + gameState.scores.l2 + gameState.scores.l3) / 3;
+            let comment = "";
+            if (avg >= 95) comment = "太有創意了！你的表現無人能敵！🌟";
+            else if (avg >= 90) comment = "Excellent! 你是天生的發明家！🔥";
+            else if (avg >= 80) comment = "Very Good! 充滿樂趣的學習旅程！👍";
+            else comment = "Good job! 繼續保持這份好奇心！💪";
+
+            document.getElementById('result-comment').innerText = comment;
+            document.getElementById('result-comment').classList.add('text-lg');
+            document.getElementById('action-buttons').innerHTML = `
+                <div class="mt-4 text-center">
+                    <p class="text-red-500 font-bold animate-pulse text-sm mb-4"><i class="fas fa-camera"></i> 請現在截圖此畫面繳交作業</p>
+                    <button onclick="location.reload()" class="text-gray-400 underline text-sm">回到首頁</button>
+                </div>
+            `;
+        }
+
+        function updateScoreTable() {
+            document.getElementById('score-l1').innerText = gameState.scores.l1 > 0 ? gameState.scores.l1 + "%" : "--";
+            document.getElementById('score-l2').innerText = gameState.scores.l2 > 0 ? gameState.scores.l2 + "%" : "--";
+            document.getElementById('score-l3').innerText = gameState.scores.l3 > 0 ? gameState.scores.l3 + "%" : "--";
+        }
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function speak(text, rate = 0.8, isCute = false) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = rate;
+            
+            if (isCute) {
+                // Higher pitch simulates a younger/cuter voice
+                utterance.pitch = 1.3; 
+                utterance.rate = 0.85; // Slightly slower for clarity
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    </script>
+</body>
+</html>
